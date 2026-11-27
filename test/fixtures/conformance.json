@@ -1,0 +1,499 @@
+{
+  "generatedFrom": "@greptime/ingester@0.3.0",
+  "fixtures": [
+    {
+      "name": "scalars",
+      "database": "db1",
+      "tables": [
+        {
+          "name": "d_scalars",
+          "columns": [
+            {
+              "name": "device_id",
+              "type": "String",
+              "role": "tag"
+            },
+            {
+              "name": "ts",
+              "type": "TimestampMillisecond",
+              "role": "timestamp"
+            },
+            {
+              "name": "i8",
+              "type": "Int8",
+              "role": "field"
+            },
+            {
+              "name": "i16",
+              "type": "Int16",
+              "role": "field"
+            },
+            {
+              "name": "i32",
+              "type": "Int32",
+              "role": "field"
+            },
+            {
+              "name": "i64",
+              "type": "Int64",
+              "role": "field"
+            },
+            {
+              "name": "u8",
+              "type": "Uint8",
+              "role": "field"
+            },
+            {
+              "name": "u16",
+              "type": "Uint16",
+              "role": "field"
+            },
+            {
+              "name": "u32",
+              "type": "Uint32",
+              "role": "field"
+            },
+            {
+              "name": "u64",
+              "type": "Uint64",
+              "role": "field"
+            },
+            {
+              "name": "f32",
+              "type": "Float32",
+              "role": "field"
+            },
+            {
+              "name": "f64",
+              "type": "Float64",
+              "role": "field"
+            },
+            {
+              "name": "flag",
+              "type": "Bool",
+              "role": "field"
+            },
+            {
+              "name": "label",
+              "type": "String",
+              "role": "field"
+            },
+            {
+              "name": "blob",
+              "type": "Binary",
+              "role": "field"
+            },
+            {
+              "name": "day",
+              "type": "Date",
+              "role": "field"
+            }
+          ],
+          "rows": [
+            [
+              "dev-1",
+              1700000000000,
+              -128,
+              -32768,
+              -2147483648,
+              {
+                "$bigint": "-9223372036854775808"
+              },
+              255,
+              65535,
+              4294967295,
+              {
+                "$bigint": "18446744073709551615"
+              },
+              1.5,
+              -2.25,
+              true,
+              "hello",
+              {
+                "$bytes": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              19724
+            ],
+            [
+              "dev-2",
+              1700000001000,
+              127,
+              32767,
+              2147483647,
+              {
+                "$bigint": "9223372036854775807"
+              },
+              0,
+              0,
+              0,
+              {
+                "$bigint": "0"
+              },
+              0,
+              0,
+              false,
+              "世界",
+              {
+                "$bytes": []
+              },
+              0
+            ]
+          ]
+        }
+      ],
+      "headerHex": "2203646231",
+      "requestHex": "0a05220364623132c5030ac2030a09645f7363616c61727312b4030a0d0a096465766963655f6964100c0a080a027473101018020a080a026938100118010a090a03693136100218010a090a03693332100318010a090a03693634100418010a080a027538100518010a090a03753136100618010a090a03753332100718010a090a03753634100818010a090a03663332100918010a090a03663634100a18010a080a04666c616718010a0b0a056c6162656c100c18010a0a0a04626c6f62100b18010a090a03646179100d18011293010a076a056465762d310a08880180d095ffbc310a0b0880ffffffffffffffff010a0b108080feffffffffffff010a0b1880808080f8ffffffff010a0b20808080808080808080010a0328ff010a0430ffff030a0638ffffffff0f0a0b40ffffffffffffffffff010a054d0000c03f0a095100000000000002c00a0258010a076a0568656c6c6f0a0562030102030a04708c9a0112690a076a056465762d320a088801e8d795ffbc310a02087f0a0410ffff010a0618ffffffff070a0a20ffffffffffffffff7f0a0228000a0230000a0238000a0240000a054d000000000a095100000000000000000a0258000a086a06e4b896e7958c0a0262000a027000"
+    },
+    {
+      "name": "temporal",
+      "database": "db1",
+      "tables": [
+        {
+          "name": "d_temporal",
+          "columns": [
+            {
+              "name": "device_id",
+              "type": "String",
+              "role": "tag"
+            },
+            {
+              "name": "ts",
+              "type": "TimestampMicrosecond",
+              "role": "timestamp"
+            },
+            {
+              "name": "ts_s",
+              "type": "TimestampSecond",
+              "role": "field"
+            },
+            {
+              "name": "ts_ms",
+              "type": "TimestampMillisecond",
+              "role": "field"
+            },
+            {
+              "name": "ts_us",
+              "type": "TimestampMicrosecond",
+              "role": "field"
+            },
+            {
+              "name": "ts_ns",
+              "type": "TimestampNanosecond",
+              "role": "field"
+            },
+            {
+              "name": "time_s",
+              "type": "TimeSecond",
+              "role": "field"
+            },
+            {
+              "name": "time_ms",
+              "type": "TimeMillisecond",
+              "role": "field"
+            },
+            {
+              "name": "time_us",
+              "type": "TimeMicrosecond",
+              "role": "field"
+            },
+            {
+              "name": "time_ns",
+              "type": "TimeNanosecond",
+              "role": "field"
+            },
+            {
+              "name": "dt",
+              "type": "Datetime",
+              "role": "field"
+            }
+          ],
+          "rows": [
+            [
+              "dev-1",
+              {
+                "$date": "2026-11-28T05:00:00.123Z"
+              },
+              {
+                "$date": "2026-11-28T05:00:00.123Z"
+              },
+              {
+                "$bigint": "1700000000123"
+              },
+              {
+                "$bigint": "1700000000123000"
+              },
+              {
+                "$bigint": "1700000000123000000"
+              },
+              {
+                "$bigint": "3600"
+              },
+              {
+                "$bigint": "3600000"
+              },
+              {
+                "$bigint": "3600000000"
+              },
+              {
+                "$bigint": "3600000000000"
+              },
+              {
+                "$bigint": "1700000000123000"
+              }
+            ]
+          ]
+        }
+      ],
+      "headerHex": "2203646231",
+      "requestHex": "0a0522036462313292020a8f020a0a645f74656d706f72616c1280020a0d0a096465766963655f6964100c0a080a027473101118020a0a0a0474735f73100f18010a0b0a0574735f6d73101018010a0b0a0574735f7573101118010a0b0a0574735f6e73101218010a0c0a0674696d655f73101318010a0d0a0774696d655f6d73101418010a0d0a0774696d655f7573101518010a0d0a0774696d655f6e73101618010a080a026474100e1801126d0a076a056465762d310a0a9001f8e8f5e3f0a998030a078001d0bfa9d8060a088801fbd095ffbc310a0a9001f8c080c1c1c482030a0b9801c0a9fbebe39fe7cb170a04a001901c0a06a80180dddb010a07b00180c8ceb40d0a08b80180c0e285e3680a0978f8c080c1c1c48203"
+    },
+    {
+      "name": "decimal",
+      "database": "metrics",
+      "tables": [
+        {
+          "name": "d_decimal",
+          "columns": [
+            {
+              "name": "device_id",
+              "type": "String",
+              "role": "tag"
+            },
+            {
+              "name": "ts",
+              "type": "TimestampMillisecond",
+              "role": "timestamp"
+            },
+            {
+              "name": "amount",
+              "type": "Decimal128",
+              "decimal": {
+                "precision": 38,
+                "scale": 10
+              },
+              "role": "field"
+            }
+          ],
+          "rows": [
+            [
+              "dev-1",
+              1700000000000,
+              {
+                "$decimal": "123.4567890123"
+              }
+            ],
+            [
+              "dev-1",
+              1700000001000,
+              {
+                "$decimal": "-0.0000000001"
+              }
+            ],
+            [
+              "dev-1",
+              1700000002000,
+              {
+                "$decimal": "0"
+              }
+            ],
+            [
+              "dev-1",
+              1700000003000,
+              {
+                "$decimal": "-99999999999999999999.9999999999"
+              }
+            ]
+          ]
+        }
+      ],
+      "headerHex": "22076d657472696373",
+      "requestHex": "0a0922076d65747269637332db010ad8010a09645f646563696d616c12ca010a0d0a096465766963655f6964100c0a080a027473101018020a140a06616d6f756e74101e180122060a040826100a121f0a076a056465762d310a08880180d095ffbc310a0afa010710cb89ec8ff723122e0a076a056465762d310a088801e8d795ffbc310a19fa011608ffffffffffffffffff0110ffffffffffffffffff0112180a076a056465762d310a088801d0df95ffbc310a03fa0100122e0a076a056465762d310a088801b8e795ffbc310a19fa011608afc6cd86b6feffffff011081808080dcc2c4c5b901"
+    },
+    {
+      "name": "nulls",
+      "database": "db1",
+      "tables": [
+        {
+          "name": "d_nulls",
+          "columns": [
+            {
+              "name": "device_id",
+              "type": "String",
+              "role": "tag"
+            },
+            {
+              "name": "ts",
+              "type": "TimestampMillisecond",
+              "role": "timestamp"
+            },
+            {
+              "name": "value",
+              "type": "Float64",
+              "role": "field"
+            },
+            {
+              "name": "label",
+              "type": "String",
+              "role": "field"
+            }
+          ],
+          "rows": [
+            [
+              "dev-1",
+              1700000000000,
+              null,
+              null
+            ],
+            [
+              "dev-1",
+              1700000001000,
+              1.5,
+              "x"
+            ]
+          ]
+        }
+      ],
+      "headerHex": "2203646231",
+      "requestHex": "0a052203646231327e0a7c0a07645f6e756c6c7312710a0d0a096465766963655f6964100c0a080a027473101018020a0b0a0576616c7565100a18010a0b0a056c6162656c100c180112170a076a056465762d310a08880180d095ffbc310a000a0012230a076a056465762d310a088801e8d795ffbc310a0951000000000000f83f0a036a0178"
+    },
+    {
+      "name": "multi-table",
+      "database": "db1",
+      "tables": [
+        {
+          "name": "d_multi_a",
+          "columns": [
+            {
+              "name": "device_id",
+              "type": "String",
+              "role": "tag"
+            },
+            {
+              "name": "ts",
+              "type": "TimestampMillisecond",
+              "role": "timestamp"
+            },
+            {
+              "name": "v",
+              "type": "Float64",
+              "role": "field"
+            }
+          ],
+          "rows": [
+            [
+              "a",
+              1700000000000,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "d_multi_b",
+          "columns": [
+            {
+              "name": "device_id",
+              "type": "String",
+              "role": "tag"
+            },
+            {
+              "name": "ts",
+              "type": "TimestampMillisecond",
+              "role": "timestamp"
+            },
+            {
+              "name": "n",
+              "type": "Int32",
+              "role": "field"
+            }
+          ],
+          "rows": [
+            [
+              "b",
+              1700000000000,
+              7
+            ],
+            [
+              "b",
+              1700000001000,
+              -7
+            ]
+          ]
+        }
+      ],
+      "headerHex": "2203646231",
+      "requestHex": "0a05220364623132b1010a4b0a09645f6d756c74695f61123e0a0d0a096465766963655f6964100c0a080a027473101018020a070a0176100a1801121a0a036a01610a08880180d095ffbc310a0951000000000000f03f0a620a09645f6d756c74695f6212550a0d0a096465766963655f6964100c0a080a027473101018020a070a016e1003180112130a036a01620a08880180d095ffbc310a021807121c0a036a01620a088801e8d795ffbc310a0b18f9ffffffffffffffff01"
+    },
+    {
+      "name": "auth",
+      "database": "secure",
+      "auth": {
+        "username": "alice",
+        "password": "pw"
+      },
+      "tables": [
+        {
+          "name": "d_auth",
+          "columns": [
+            {
+              "name": "device_id",
+              "type": "String",
+              "role": "tag"
+            },
+            {
+              "name": "ts",
+              "type": "TimestampMillisecond",
+              "role": "timestamp"
+            },
+            {
+              "name": "v",
+              "type": "Float64",
+              "role": "field"
+            }
+          ],
+          "rows": [
+            [
+              "a",
+              1700000000000,
+              42.5
+            ]
+          ]
+        }
+      ],
+      "headerHex": "1a0d0a0b0a05616c696365120270772206736563757265",
+      "requestHex": "0a171a0d0a0b0a05616c696365120270772206736563757265324a0a480a06645f61757468123e0a0d0a096465766963655f6964100c0a080a027473101018020a070a0176100a1801121a0a036a01610a08880180d095ffbc310a09510000000000404540"
+    },
+    {
+      "name": "empty-table",
+      "database": "db1",
+      "tables": [
+        {
+          "name": "d_empty",
+          "columns": [
+            {
+              "name": "device_id",
+              "type": "String",
+              "role": "tag"
+            },
+            {
+              "name": "ts",
+              "type": "TimestampMillisecond",
+              "role": "timestamp"
+            },
+            {
+              "name": "v",
+              "type": "Float64",
+              "role": "field"
+            }
+          ],
+          "rows": []
+        }
+      ],
+      "headerHex": "2203646231",
+      "requestHex": "0a052203646231322f0a2d0a07645f656d70747912220a0d0a096465766963655f6964100c0a080a027473101018020a070a0176100a1801"
+    }
+  ]
+}

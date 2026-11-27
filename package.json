@@ -1,0 +1,38 @@
+{
+  "name": "gtdb-rpc",
+  "version": "0.1.0",
+  "description": "GreptimeDB gRPC write driver with a WebAssembly protobuf encoder",
+  "type": "module",
+  "license": "Apache-2.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && bun scripts/copy-assets.ts",
+    "build:wasm": "cargo build --release --target wasm32-unknown-unknown --manifest-path wasm/Cargo.toml && cp wasm/target/wasm32-unknown-unknown/release/gtdb_encoder.wasm wasm/encoder.wasm",
+    "test": "vitest run",
+    "test:integration": "INTEGRATION=1 vitest run test/integration",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@bufbuild/protobuf": "2.13.0",
+    "@greptime/ingester": "0.3.0",
+    "@types/node": "^22.10.2",
+    "bun-types": "^1.4.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

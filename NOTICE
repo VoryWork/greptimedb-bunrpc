@@ -1,0 +1,13 @@
+gtdb-rpc
+Copyright 2026 the gtdb-rpc authors.
+
+This product includes software derived from
+  greptimedb-ingester-ts (https://github.com/GreptimeTeam/greptimedb-ingester-ts)
+  Copyright the GreptimeDB authors.
+  Licensed under the Apache License, Version 2.0.
+
+Substantial portions of the table builder, value validation, error taxonomy,
+client configuration, retry/failover and endpoint-selection code are derived from
+that project. The protobuf wire encoding and the network serialization path are
+replaced by a WebAssembly encoder (wasm/src/lib.rs) and a hand-written protobuf
+reader/writer (src/proto), so this package does not depend on a protobuf runtime.
